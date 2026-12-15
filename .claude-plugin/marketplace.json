@@ -10,11 +10,7 @@
       "category": "development",
       "description": "Author Abby Apps and Reports — includes the Abby CLI; no separate CLI installation required — macOS (Apple Silicon)",
       "name": "abbycli-mac",
-      "source": {
-        "sha256": "a25307d68f9bf99ee6f4e96f1a481746b94cb22351926c9e8443782a0db510b8",
-        "source": "archive",
-        "url": "https://github.com/flash-financials/abby-marketplace/releases/download/v1.2.0/abbycli-mac-plugin-1.2.0.zip"
-      },
+      "source": "./plugins/abbycli-mac",
       "version": "1.2.0"
     },
     {

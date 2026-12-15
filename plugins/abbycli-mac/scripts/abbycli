@@ -1,0 +1,54 @@
+#!/bin/sh
+# abbycli — the unix entry point.
+#
+# This file is the name an agent types. In the shipped plugin it lives under
+# scripts/ (the packer renames bin/ — claude.ai-hosted validation rejects a
+# top-level bin/). Skills invoke this file by its full plugin path; the optional
+# SessionStart hook also makes the bare command available. It picks the real
+# binary for the running platform and gets out of the way.
+#
+# Why a script and not a binary: this one path has to be executable on four unix
+# ABIs (Mach-O arm64/amd64, ELF arm64/amd64). A Go binary is exactly one of them;
+# a #! script is the only executable format that is ABI-independent. Windows is
+# the mirror image and needs no script — CreateProcess and PATHEXT resolve
+# bin/abbycli.exe, and Git Bash appends .exe on lookup too — but Git Bash does
+# resolve this extensionless file first, so the MINGW case below hands over to it.
+#
+# exec, not call: stdin/stdout, signals and the exit code have to pass straight
+# through. A future stdio MCP server depends on it, and so does Ctrl-C today.
+set -eu
+
+dir="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+
+case "$(uname -s)" in
+Darwin) os=darwin ;;
+Linux) os=linux ;;
+MINGW* | MSYS* | CYGWIN*) os=windows ;;
+*)
+	echo "abbycli: unsupported OS $(uname -s)" >&2
+	exit 1
+	;;
+esac
+
+if [ "$os" = windows ]; then
+	# One Windows target ships, and CreateProcess resolves that name and no other.
+	bin="$dir/abbycli.exe"
+else
+	case "$(uname -m)" in
+	arm64 | aarch64) arch=arm64 ;;
+	x86_64 | amd64) arch=amd64 ;;
+	*)
+		echo "abbycli: unsupported architecture $(uname -m)" >&2
+		exit 1
+		;;
+	esac
+	bin="$dir/abbycli-$os-$arch"
+fi
+
+if [ -x "$bin" ]; then
+	exec "$bin" "$@"
+fi
+
+echo "abbycli: plugin installation failure: bundled executable is missing or not executable: $bin" >&2
+echo "abbycli: reinstall the plugin for $(uname -s) $(uname -m)." >&2
+exit 1

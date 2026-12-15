@@ -1,0 +1,10 @@
+{
+  "author": {
+    "name": "Flash Financials"
+  },
+  "description": "Author Abby Apps and Reports — includes the Abby CLI; no separate CLI installation required — macOS (Apple Silicon)",
+  "displayName": "Abby CLI for macOS (Apple Silicon)",
+  "homepage": "https://marketplace.abby.fm",
+  "name": "abbycli-mac",
+  "version": "1.2.0"
+}
