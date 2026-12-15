@@ -1,0 +1,43 @@
+{
+  "description": "SANDBOX — auto-update testing only",
+  "name": "abby-sandbox",
+  "owner": {
+    "name": "Flash Financials",
+    "url": "https://abby.fm"
+  },
+  "plugins": [
+    {
+      "category": "development",
+      "description": "Author Abby Apps and Reports — includes the Abby CLI; no separate CLI installation required — macOS (Apple Silicon)",
+      "name": "abbycli-mac",
+      "source": {
+        "sha256": "a25307d68f9bf99ee6f4e96f1a481746b94cb22351926c9e8443782a0db510b8",
+        "source": "archive",
+        "url": "https://github.com/flash-financials/abby-marketplace/releases/download/v1.2.0/abbycli-mac-plugin-1.2.0.zip"
+      },
+      "version": "1.2.0"
+    },
+    {
+      "category": "development",
+      "description": "Author Abby Apps and Reports — includes the Abby CLI; no separate CLI installation required — Linux (x64 + ARM64)",
+      "name": "abbycli-linux",
+      "source": {
+        "sha256": "0c0d3591d54875d3c9b8254f4dbad14f5b7ffc51246350446a99296044adb098",
+        "source": "archive",
+        "url": "https://github.com/flash-financials/abby-marketplace/releases/download/v1.2.0/abbycli-linux-plugin-1.2.0.zip"
+      },
+      "version": "1.2.0"
+    },
+    {
+      "category": "development",
+      "description": "Author Abby Apps and Reports — includes the Abby CLI; no separate CLI installation required — Windows (x64)",
+      "name": "abbycli-windows",
+      "source": {
+        "sha256": "1a6efd2c6cf9eab918f1ada98fb487edac726d91cb60ce1e380319c1ecd5f214",
+        "source": "archive",
+        "url": "https://github.com/flash-financials/abby-marketplace/releases/download/v1.2.0/abbycli-windows-plugin-1.2.0.zip"
+      },
+      "version": "1.2.0"
+    }
+  ]
+}
